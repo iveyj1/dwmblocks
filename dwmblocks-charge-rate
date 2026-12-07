@@ -1,8 +1,16 @@
 #!/bin/bash
 
-BAT=/sys/class/power_supply/BAT0
+BATROOT=/sys/class/power_supply/BAT
 
-[ -d "$BAT" ] || exit 0
+for BATNUM in 0 1 ; do
+   if [ -d "${BATROOT}${BATNUM}" ] ; then
+        BAT=${BATROOT}${BATNUM} 
+        break
+   fi
+done
+if [[ -z $BAT ]] ; then
+    exit 0
+fi     
 
 status=$(cat "$BAT/status")
 cap=$(cat "$BAT/capacity")
